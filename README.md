@@ -2,6 +2,8 @@
 
 A quantitative data analytics repository and Jupyter research suite analyzing Mahendra Singh Dhoni's complete 19-season Indian Premier League career (2008–2026). The project features ball-by-ball delivery tracking, phase transitions, 10-team franchise splits, 20th-over records, captaincy outcomes, wicketkeeping benchmarks, and his November 17, 2026 retirement transition to Chennai Super Kings Team Mentor.
 
+![MS Dhoni Career Dashboard](assets/charts/msd_career_dashboard.png)
+
 ---
 
 ## Executive Career Summary (2008–2026)
@@ -28,6 +30,22 @@ A quantitative data analytics repository and Jupyter research suite analyzing Ma
 
 ---
 
+## Notebook Index & Research Suite
+
+The analysis is organized into 7 sequential, executed Jupyter notebooks with rendered inline figures and outputs:
+
+| Notebook | Focus & Tactical Phase | Key Metric / Benchmark | Visual Output |
+|:---|:---|:---|:---|
+| [`01_the_blueprint.ipynb`](notebooks/01_the_blueprint.ipynb) | Career baseline architecture & franchise splits | 278 Matches, 5,439 Runs, 100 Not Outs | [`01_career_overview.png`](assets/charts/01_career_overview.png) |
+| [`02_untold_era_08_to_26.ipynb`](notebooks/02_untold_era_08_to_26.ipynb) | 19-season trajectory & 2024 cameo renaissance | Peak Avg 83.20 (2019), Peak SR 220.55 (2024) | [`02_season_trajectory.png`](assets/charts/02_season_trajectory.png) |
+| [`03_all_ten_kingdoms.ipynb`](notebooks/03_all_ten_kingdoms.ipynb) | 10-team canonical IPL opponent splits | 864 runs vs RCB, 0 matches vs CSK | [`03_opponent_dominance.png`](assets/charts/03_opponent_dominance.png) |
+| [`04_last_over_ice.ipynb`](notebooks/04_last_over_ice.ipynb) | 20th-over world record & death-phase mastery | 844 runs, 347 balls, 72 sixes, 243.23 SR | [`04_death_over_mastery.png`](assets/charts/04_death_over_mastery.png) |
+| [`05_chase_masterclass.ipynb`](notebooks/05_chase_masterclass.ipynb) | Target pursuit & second-innings outcomes | 62.53 avg in winning chases, 49 unbeaten finishes | [`05_chase_mastery.png`](assets/charts/05_chase_mastery.png) |
+| [`06_helm_and_gloves.ipynb`](notebooks/06_helm_and_gloves.ipynb) | Leadership win rates & wicketkeeping records | 57.87% win rate, 5 titles, 205 dismissals | [`06_helm_and_gloves.png`](assets/charts/06_helm_and_gloves.png) |
+| [`07_chepauk_fortress.ipynb`](notebooks/07_chepauk_fortress.ipynb) | MA Chidambaram Stadium home venue dominance | 70.4% home win rate, 1,582 Chepauk runs | [`07_chepauk_fortress.png`](assets/charts/07_chepauk_fortress.png) |
+
+---
+
 ## Repository Structure
 
 ```
@@ -37,6 +55,7 @@ MSD-IPL-Analytics/
 ├── README.md
 ├── assets/
 │   └── charts/
+│       ├── msd_career_dashboard.png
 │       ├── 01_career_overview.png
 │       ├── 02_season_trajectory.png
 │       ├── 03_opponent_dominance.png
@@ -80,22 +99,12 @@ MSD-IPL-Analytics/
 │   ├── wicketkeeping.py
 │   ├── matchups.py
 │   ├── viz_theme.py
+│   ├── summary_dashboard.py
 │   └── validators.py
 └── tests/
-    └── test_dhoni_records.py
+    ├── test_dhoni_records.py
+    └── test_notebook_outputs.py
 ```
-
----
-
-## Analytical Modules & Notebooks
-
-1. **`01_the_blueprint.ipynb`**: Baseline architectural verification, franchise distribution, and mathematical validation across all 278 matches.
-2. **`02_untold_era_08_to_26.ipynb`**: Trajectory analysis mapping his transformation across five distinct playing phases, including his 220.55 strike rate campaign in 2024 and 2026 retirement.
-3. **`03_all_ten_kingdoms.ipynb`**: 10-team canonical IPL splits, head-to-head dominance across active opponents, and verification of zero matches against CSK.
-4. **`04_last_over_ice.ipynb`**: Deep quantitative study of the 20th over world record (844 runs off 347 balls, 243.23 SR, 72 sixes).
-5. **`05_chase_masterclass.ipynb`**: Second-innings target pursuit metrics, highlighting his 62.53 average across 83 successful run chases with 49 unbeaten finishes.
-6. **`06_helm_and_gloves.ipynb`**: Dual-craft analysis covering 235 matches as captain (57.87% win rate, 5 titles, 11 finals) and 205 wicketkeeping dismissals (158 catches, 47 stumpings).
-7. **`07_chepauk_fortress.ipynb`**: MA Chidambaram Stadium dominance, detailing a 70.4% home win rate and 1,582 runs at an average of 41.63.
 
 ---
 
@@ -131,7 +140,12 @@ pip install -r requirements.txt
 pytest tests/
 ```
 
-### 3. Execute All Notebooks
+### 3. Generate Infographic Dashboard
+```bash
+python -m src.summary_dashboard
+```
+
+### 4. Execute All Notebooks
 ```bash
 python scripts/execute_notebooks.py
 ```
