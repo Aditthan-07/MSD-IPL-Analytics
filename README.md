@@ -1,5 +1,8 @@
 # MS Dhoni IPL Career Analytics (2008–2026)
 
+[![CI](https://github.com/Aditthan-07/MSD-IPL-Analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/Aditthan-07/MSD-IPL-Analytics/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A quantitative data analytics repository and Jupyter research suite analyzing Mahendra Singh Dhoni's complete 19-season Indian Premier League career (2008–2026). The project features ball-by-ball delivery tracking, phase transitions, 10-team franchise splits, 20th-over records, captaincy outcomes, wicketkeeping benchmarks, and his November 17, 2026 retirement transition to Chennai Super Kings Team Mentor.
 
 ![MS Dhoni Career Dashboard](assets/charts/msd_career_dashboard.png)
@@ -153,4 +156,4 @@ python scripts/execute_notebooks.py
 ---
 
 ## License & Attribution
-Data curated and processed from official IPL match records (2008–2026). Analytical modules and visualizations authored for open-source research under the MIT License.
+Data curated and processed from official IPL match records (2008–2026). Analytical modules and visualizations authored for open-source research under the [MIT License](LICENSE).
