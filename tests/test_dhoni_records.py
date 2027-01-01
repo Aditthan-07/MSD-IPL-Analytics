@@ -105,3 +105,19 @@ def test_ball_by_ball_consistency():
     assert deliv["batsman_runs"].sum() == 5439
     assert deliv["is_four"].sum() == 375
     assert deliv["is_six"].sum() == 264
+
+
+def test_innings_splits_and_successful_chases_consistency():
+    """Verify innings splits and successful chase invariants."""
+    logs = load_match_logs()
+    batted = logs[(logs["balls"] > 0) & (logs["innings_number"].isin([1, 2]))]
+    splits = get_innings_splits()
+    first = splits["first_innings"]
+    chasing = splits["chasing"]
+    outcomes = get_chase_outcomes()
+
+    assert first["innings"] + chasing["innings"] == len(batted)
+    assert first["runs"] + chasing["runs"] == int(batted["runs"].sum())
+    assert first["balls"] + chasing["balls"] == int(batted["balls"].sum())
+    assert outcomes["successful_chases_innings"] <= chasing["innings"]
+    assert outcomes["successful_runs"] <= chasing["runs"]
